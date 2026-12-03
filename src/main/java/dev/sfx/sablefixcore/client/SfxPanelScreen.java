@@ -298,6 +298,10 @@ public class SfxPanelScreen extends Screen {
     }
 
     private void switchTab(int t) {
+        // 十一轮增量：防御性边界钳制——当前所有调用方（侧栏循环 0..len-1、数字键 0x31..0x30+len、
+        // demo 轮播 %len）都已保证不越界，但 switchTab 是通用入口，未来新增调用方若传越界值会
+        // 让 tab 越界 → render() 的 switch 无匹配分支 → 白屏（不崩溃但面板不可用）。钳到合法区间。
+        if (t < 0 || t >= TAB_KEYS.length) return;
         if (t == tab) return;
         tab = t;
         animStart = Util.getMillis();
