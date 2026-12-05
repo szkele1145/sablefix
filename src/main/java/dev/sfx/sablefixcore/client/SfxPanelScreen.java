@@ -1079,7 +1079,8 @@ public class SfxPanelScreen extends Screen {
         if (browseCache == null) browseCache = browseStream().toList();
         var list = browseCache;
         int maxScroll = Math.max(0, list.size() * 16 - (rowsBottom - rowsTop));
-        if (browseScroll > maxScroll) browseScroll = maxScroll;
+        if (browseScroll < 0) browseScroll = 0;
+if (browseScroll > maxScroll) browseScroll = maxScroll;
         g.enableScissor(x + 1, rowsTop, x + w - 1, rowsBottom);
         int iy = rowsTop - browseScroll;
         int row = 0;
@@ -1115,7 +1116,8 @@ public class SfxPanelScreen extends Screen {
         // 这里的 browseContentBottom 是本帧累加出的真实内容高，与上方算出的 maxScroll 同值，
         // 保留它作为**权威值**回填，避免两处算法漂移。
         maxScroll = Math.max(0, browseContentBottom - rowsBottom);
-        if (browseScroll > maxScroll) browseScroll = maxScroll;
+        if (browseScroll < 0) browseScroll = 0;
+if (browseScroll > maxScroll) browseScroll = maxScroll;
         if (maxScroll > 0) {
             String hint = browseScroll <= 0 ? "↓" : (browseScroll >= maxScroll ? "↑" : "↑↓");
             g.drawString(font, hint, x + w - font.width(hint) - 10, ly + cardH - 13, withA(FAINT, a), false);
@@ -1255,7 +1257,8 @@ public class SfxPanelScreen extends Screen {
         // 行高在绘制前即可确定（空列表 16px，否则每项 22px）→ 上限可**精确**算出。
         int maxScroll = Math.max(0,
                 (unique == 0 ? 16 : counts.size() * 22) - (rowsBottom - rowsTop));
-        if (ticketScroll > maxScroll) ticketScroll = maxScroll;
+        if (ticketScroll < 0) ticketScroll = 0;
+if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         g.enableScissor(x + 1, rowsTop, x + w - 1, rowsBottom);
         int iy = rowsTop - ticketScroll;
         ticketContentBottom = rowsTop;
@@ -1284,7 +1287,8 @@ public class SfxPanelScreen extends Screen {
         // 这里的 ticketContentBottom 是本帧累加出的真实内容高，与上方算出的 maxScroll 同值，
         // 保留它作为**权威值**回填，避免两处算法漂移。
         maxScroll = Math.max(0, ticketContentBottom - rowsBottom);
-        if (ticketScroll > maxScroll) ticketScroll = maxScroll;
+        if (ticketScroll < 0) ticketScroll = 0;
+if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         if (maxScroll > 0) {
             String hint = ticketScroll <= 0 ? "↓" : (ticketScroll >= maxScroll ? "↑" : "↑↓");
             g.drawString(font, hint, x + w - font.width(hint) - 10, ty + tickH - 13, withA(FAINT, a), false);
@@ -1377,7 +1381,8 @@ public class SfxPanelScreen extends Screen {
         // 本帧仍用**越界**的 logScroll 绘制 → start 被压到 0 → 视口突跳回最旧 → 闪一帧。
         // total 与 maxRows 都在绘制前已知 → 上限可**精确**算出，无需近似。
         logMax = Math.max(0, total - maxRows);
-        if (logScroll > logMax) logScroll = logMax;
+        if (logScroll < 0) logScroll = 0;
+if (logScroll > logMax) logScroll = logMax;
         int start = Math.max(0, total - maxRows - (int) logScroll);
         int iy = ly + 18;
         int shown = 0;
@@ -1404,7 +1409,8 @@ public class SfxPanelScreen extends Screen {
         // 但 maxRows 依赖 cardH、cardH 依赖 h——都在绘制前算好，故上方取值同样有效。
         // 五轮审计#2（续）：日志被清空/缩短时 logMax 变小，残留的 logScroll 会让随后新增的日志
         // 一出现就跳回最旧（start 被压到 0）；这里按当前上限回收一次。
-        if (logScroll > logMax) logScroll = logMax;
+        if (logScroll < 0) logScroll = 0;
+if (logScroll > logMax) logScroll = logMax;
         if (logMax > 0) {
             logTrackX = x + w - 14;
             logTrackTop = ly + 16;
