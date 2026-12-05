@@ -286,8 +286,10 @@ public final class SfxCommands {
             if (names.isEmpty()) {
                 dev.sfx.sablefixcore.net.ServerHandlers.warmScanCache(src.getServer());
             }
+            // 去重：同一文件可能同时出现在 slvlr 与 slvls 两类问题中
+            var seen = new java.util.HashSet<String>();
             for (String name : names) {
-                if (name.toLowerCase().startsWith(prefix)) b.suggest(name);
+                if (seen.add(name) && name.toLowerCase().startsWith(prefix)) b.suggest(name);
             }
         } catch (Exception ignored) {}
         return b.buildFuture();
