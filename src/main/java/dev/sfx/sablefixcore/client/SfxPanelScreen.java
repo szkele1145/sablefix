@@ -1518,6 +1518,7 @@ public class SfxPanelScreen extends Screen {
         // 回收必须放在 aboutContentH 重算之后——帧首 resetFrameHits 已把它清零，
         // 若在 scissor 前引用只会恒得 0，把偏移永远夹成 0（About 页彻底不能滚）。
         double maxScroll = Math.max(0, aboutContentH - availH + 4);
+        if (aboutScroll < 0) aboutScroll = 0;
         if (aboutScroll > maxScroll) aboutScroll = maxScroll;
         g.disableScissor();
 
