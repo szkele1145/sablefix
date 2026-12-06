@@ -205,7 +205,7 @@ public final class ServerHandlers {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         // 与 /sablefixcore 命令同级权限：文件名/票据/日志属诊断信息，不对普通玩家开放
         if (!player.hasPermissions(2)) {
-            player.displayClientMessage(Component.translatable("sablefix.perm.denied"), false);
+            player.displayClientMessage(Component.translatable("SableFixCore.perm.denied"), false);
             return;
         }
         try {
@@ -481,7 +481,7 @@ public final class ServerHandlers {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         if (!player.hasPermissions(2)) {
             ctx.reply(new NetHandler.RepairRes(false, req.apply(), req.file(), 0, "", "",
-                    "sablefix.perm.denied", ""));
+                    "SableFixCore.perm.denied", ""));
             return;
         }
         try {
@@ -544,7 +544,7 @@ public final class ServerHandlers {
     public static void onPurgeReq(NetHandler.PurgeReq req, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         if (!player.hasPermissions(2)) {
-            ctx.reply(new NetHandler.PurgeRes(false, req.apply(), 0, "", "sablefix.perm.denied"));
+            ctx.reply(new NetHandler.PurgeRes(false, req.apply(), 0, "", "SableFixCore.perm.denied"));
             return;
         }
         try {
@@ -586,7 +586,7 @@ public final class ServerHandlers {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         if (!player.hasPermissions(2)) {
             // 与 repair/purge 统一：走 errorKey 回包，客户端本地化（服务器 locale 不串台）
-            ctx.reply(new NetHandler.DiagRes(req.x(), req.z(), false, "sablefix.perm.denied",
+            ctx.reply(new NetHandler.DiagRes(req.x(), req.z(), false, "SableFixCore.perm.denied",
                     0, 0, player.serverLevel().dimension().location().toString()));
             return;
         }
