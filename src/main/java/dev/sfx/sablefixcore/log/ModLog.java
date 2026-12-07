@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 
@@ -95,9 +96,11 @@ public final class ModLog {
         // 十轮审计#15：无参可翻译条目（如 infoT("sablefixcore.scan.sub_start")）原先存 null，
         // 消费方 ServerHandlers.buildScan 直接 e.args().stream() → NPE → **每次开面板必现**
         // （启动体检必然写入一条无参条目）。契约改为「args 永不为 null」，无参即空列表。
-        // 用 List.of 而非 Arrays.asList：不可变（asList 支持 set()，会把缓冲里的条目改掉）。
-        // List.of 不接受 null 元素——但 sanitizeArgs 已把 null 转成 ""，此处安全。
-        List<Object> argList = List.of(safeArgs);
+        // 用 List.copyOf(Arrays.asList(...))：不可变（List.copyOf 不接受 null，但 sanitizeArgs
+        // 已把 null 转成 ""，此处安全）；Arrays.asList(safeArgs) 能把 Object[] 展开成
+        // 多个元素（List.of(safeArgs) 会把整个数组当作单个 varargs 元素，导致 args
+        // 只包含 1 个元素——即数组本身，消费方遍历会拿错结构）。
+        List<Object> argList = List.copyOf(Arrays.asList(safeArgs));
         synchronized (ModLog.class) {
             if (BUF.size() >= CAP) BUF.removeFirst();
             BUF.addLast(new Entry(LocalDateTime.now().format(FMT), level, msg, key, argList));
