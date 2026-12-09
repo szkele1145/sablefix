@@ -353,7 +353,7 @@ public final class ServerHandlers {
         } catch (Exception e) {
             SableFixMod.LOGGER.error("面板数据生成失败", e);
             // 十轮审计#4：null 参数在非 production 环境被 TranslatableContents 构造器拒绝
-            ctx.player().displayClientMessage(Component.translatable("sablefixcore.panel.fail",
+            ctx.player().displayClientMessage(Component.translatable("SableFixCore.panel.fail",
                     e.getMessage() == null ? "" : e.getMessage()), false);
         }
     }

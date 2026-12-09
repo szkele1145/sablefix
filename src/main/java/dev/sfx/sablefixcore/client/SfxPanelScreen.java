@@ -184,7 +184,7 @@ public class SfxPanelScreen extends Screen {
     private int diagIx;                        // 输入框起始 x（resize 重算用）
 
     public SfxPanelScreen() {
-        super(Component.translatable("sablefixcore.panel.title"));
+        super(Component.translatable("SableFixCore.panel.title"));
     }
 
     /** 面板关闭（含 ESC/切屏）：释放 ClientSetup.openScreen 静态引用——
@@ -888,7 +888,7 @@ public class SfxPanelScreen extends Screen {
             repairMsgOk = true;
             var p = Minecraft.getInstance().player;
             if (p != null)
-                p.displayClientMessage(Component.translatable("sablefixcore.cmd.repair_done",
+                p.displayClientMessage(Component.translatable("SableFixCore.cmd.repair_done",
                         sanitizeArgs(new Object[]{r.slots(), r.backup()})), false);
         }
         request();   // 重扫刷新列表
@@ -925,7 +925,7 @@ public class SfxPanelScreen extends Screen {
             purgeMsgOk = true;
             var p = Minecraft.getInstance().player;
             if (p != null)
-                p.displayClientMessage(Component.translatable("sablefixcore.cmd.purge_done",
+                p.displayClientMessage(Component.translatable("SableFixCore.cmd.purge_done",
                         sanitizeArgs(new Object[]{r.count(), r.backup()})), false);
         }
         request();   // 重新拉数据（票据数应归零）

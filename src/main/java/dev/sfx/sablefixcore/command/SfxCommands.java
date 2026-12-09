@@ -87,7 +87,7 @@ public final class SfxCommands {
                     dev.sfx.sablefixcore.scan.DamageRegistry.STALE_READONLY_FILE);
         }
         final int fN = n;
-        src.sendSuccess(() -> tr("sablefixcore.cmd.unmask_done", fN), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.unmask_done", fN), false);
         return 1;
     }
 
@@ -108,10 +108,10 @@ public final class SfxCommands {
         MinecraftServer server = src.getServer();
         // 对抗审计#1：重复执行守卫——双 fix 交错会导致 MASKED 竞态 + halt 杀 daemon 线程 = 残留只读
         if (!dev.sfx.sablefixcore.scan.SableWriteMask.tryBeginFix()) {
-            src.sendFailure(tr("sablefixcore.cmd.fix_busy"));
+            src.sendFailure(tr("SableFixCore.cmd.fix_busy"));
             return 0;
         }
-        src.sendSuccess(() -> tr("sablefixcore.cmd.fix_started"), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.fix_started"), false);
         dev.sfx.sablefixcore.net.ServerHandlers.runAsync(() -> {
             try {
                 // 1. 屏蔽：sublevels 全部只读（Sable 周期写回撞上只读会走自身异常处理，不影响服运行）。
@@ -147,7 +147,7 @@ public final class SfxCommands {
                 //    第一个终局执行时 FIX_RUNNING 仍为 true，第二个 fix 进不来 → 无交错。
                 //    若终局 lambda 没执行到（halt 前进程死）——反正进程都没了，守卫无意义。
                 server.execute(() -> {
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.fix_done", fOk, fFail, fCleared, fMasked), false);
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.fix_done", fOk, fFail, fCleared, fMasked), false);
                     // 十轮审计#21：**必须遍历快照**。MC 源码实证（1.21.1）：
                     //   ServerGamePacketListenerImpl.onDisconnect → removePlayerFromWorld
                     //     → PlayerList.remove → this.players.remove(p)   ← 改的是 ArrayList 本身
@@ -160,7 +160,7 @@ public final class SfxCommands {
                     try {
                         for (ServerPlayer p : new ArrayList<>(server.getPlayerList().getPlayers())) {
                             try {
-                                p.connection.disconnect(tr("sablefixcore.cmd.fix_kick"));
+                                p.connection.disconnect(tr("SableFixCore.cmd.fix_kick"));
                             } catch (Exception e) {
                                 SableFixMod.LOGGER.warn("fix: 踢出 {} 失败（继续踢其余玩家）", p.getName().getString(), e);
                             }
@@ -178,7 +178,7 @@ public final class SfxCommands {
             } catch (Exception e) {
                 SableFixMod.LOGGER.error("fix 失败（不重启，解除屏蔽）", e);
                 dev.sfx.sablefixcore.scan.SableWriteMask.unmaskAll(server);
-                server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.fix_fail", e.getMessage())));
+                server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.fix_fail", e.getMessage())));
                 dev.sfx.sablefixcore.scan.SableWriteMask.endFix();
             }
         });
@@ -213,21 +213,21 @@ public final class SfxCommands {
             }
             plans.removeIf(SubLevelRepair.RepairPlan::isEmpty);
             if (plans.isEmpty()) {
-                server.execute(() -> src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_nothing"), false));
+                server.execute(() -> src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_nothing"), false));
                 return;
             }
             long totalSlots = plans.stream().mapToLong(p -> p.slots().size()).sum();
             server.execute(() -> {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_plan", plans.size(), totalSlots), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_plan", plans.size(), totalSlots), false);
                 for (SubLevelRepair.RepairPlan p : plans) {
                     // 十轮审计#22：原先用 tr(...).getString() 拼字符串 → **服务端 getString() 永远返回英文**
                     // （服务端 Language 只有 en_us）→ 中文客户端看到的是 "dead slot(s)" 而不是 "个死槽"。
                     // 改为整行 translatable → 客户端本地化 ✅（Component 对象在客户端渲染时才解析）。
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_file_line",
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_file_line",
                             p.file().getFileName().toString(), p.slots().size()), false);
                 }
                 if (!doApply) {
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_dry_hint"), false);
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_dry_hint"), false);
                 }
             });
             if (!doApply) return;
@@ -248,11 +248,11 @@ public final class SfxCommands {
                     cleared += res.cleared();
                     lastBackup = res.backup();
                     // 逐文件进度：批量时玩家能看到在动，不像卡死
-                    server.execute(() -> src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_progress", no, planTotal, fname, res.cleared()), false));
+                    server.execute(() -> src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_progress", no, planTotal, fname, res.cleared()), false));
                 } catch (Exception e) {
                     failFiles++;
                     SableFixMod.LOGGER.warn("repair-all: {} failed: {}", fname, e.getMessage());
-                    server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.repair_all_progress_fail", no, planTotal, fname)));
+                    server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.repair_all_progress_fail", no, planTotal, fname)));
                 }
             }
             final int fOk = okFiles, fFail = failFiles, fCleared = cleared;
@@ -260,13 +260,13 @@ public final class SfxCommands {
             // 十轮审计#68：批量修复改变了世界 → 作废面板缓存（否则 TTL 60s 内面板仍显示旧状态）
             if (okFiles > 0) dev.sfx.sablefixcore.net.ServerHandlers.resetScanCache();
             server.execute(() -> {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.repair_all_done", fOk, fFail, fCleared), false);
-                if (fBackup != null) src.sendSuccess(() -> tr("sablefixcore.cmd.repair_backup_in", fBackup.getParent().toString()), false);
-                src.sendSuccess(() -> tr("sablefixcore.cmd.repair_restart_hint"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.repair_all_done", fOk, fFail, fCleared), false);
+                if (fBackup != null) src.sendSuccess(() -> tr("SableFixCore.cmd.repair_backup_in", fBackup.getParent().toString()), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.repair_restart_hint"), false);
             });
             SableFixMod.LOGGER.warn("repair-all: {} ok, {} failed, {} slots cleared", okFiles, failFiles, cleared);
         } catch (Exception e) {
-            server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.repair_fail", "all", e.getMessage())));
+            server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.repair_fail", "all", e.getMessage())));
             SableFixMod.LOGGER.error("repair-all failed", e);
         }
         });
@@ -321,40 +321,40 @@ public final class SfxCommands {
                     }
                 } catch (Exception ignored) {}
                 if (found == null || !found.normalize().startsWith(dir)) {
-                    src.sendFailure(tr("sablefixcore.cmd.repair_no_file", fileName));
+                    src.sendFailure(tr("SableFixCore.cmd.repair_no_file", fileName));
                     return 0;
                 }
                 target = found;
             }
             SubLevelRepair.RepairPlan plan = SubLevelRepair.plan(target);
             if (plan.isEmpty()) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.repair_nothing", fileName), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.repair_nothing", fileName), false);
                 return 0;
             }
-            src.sendSuccess(() -> tr("sablefixcore.cmd.repair_plan", fileName, plan.slots().size()), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.repair_plan", fileName, plan.slots().size()), false);
             src.sendSuccess(() -> Component.literal("  " + plan.slots().stream().map(String::valueOf)
                     .limit(20).collect(java.util.stream.Collectors.joining(", "))
                     + (plan.slots().size() > 20 ? " …" : "")), false);
             if (!doApply) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.repair_dry_hint"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.repair_dry_hint"), false);
                 return 1;
             }
             SubLevelRepair.RepairResult res = SubLevelRepair.apply(plan);
             // 十轮审计#68：修复改变了世界 → 面板缓存必须作废。否则 TTL（60s）内面板
             // 仍显示修复前的文件状态（死指针数），管理员「修完了怎么面板还显示损坏？」。
             dev.sfx.sablefixcore.net.ServerHandlers.resetScanCache();
-            src.sendSuccess(() -> tr("sablefixcore.cmd.repair_done", res.cleared(), res.backup().toString()), false);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.repair_restart_hint"), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.repair_done", res.cleared(), res.backup().toString()), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.repair_restart_hint"), false);
             return 1;
         } catch (java.nio.file.FileSystemException e) {
-            src.sendFailure(tr("sablefixcore.cmd.repair_locked", fileName));
+            src.sendFailure(tr("SableFixCore.cmd.repair_locked", fileName));
             SableFixMod.LOGGER.warn("repair: file locked {}", fileName, e);
         } catch (java.io.FileNotFoundException e) {
             // 兼容性审计：Windows 可读共享句柄下 raf("rw") 抛 FNFE——同 locked 语义
-            src.sendFailure(tr("sablefixcore.cmd.repair_locked", fileName));
+            src.sendFailure(tr("SableFixCore.cmd.repair_locked", fileName));
             SableFixMod.LOGGER.warn("repair: file in use {}", fileName, e);
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.repair_fail", fileName, e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.repair_fail", fileName, e.getMessage()));
             SableFixMod.LOGGER.error("repair failed: {}", fileName, e);
         }
         return 0;
@@ -392,23 +392,23 @@ public final class SfxCommands {
     }
 
     private static int help(CommandSourceStack src) {
-        src.sendSuccess(() -> tr("sablefixcore.cmd.help_title"), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore check §f— ").append(tr("sablefixcore.cmd.help_check")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore list §f— ").append(tr("sablefixcore.cmd.help_list")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore tickets §f— ").append(tr("sablefixcore.cmd.help_tickets")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore dump §f— ").append(tr("sablefixcore.cmd.help_dump")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore report §f— ").append(tr("sablefixcore.cmd.help_report")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore fix §f— ").append(tr("sablefixcore.cmd.help_fix")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore unmask §f— ").append(tr("sablefixcore.cmd.help_unmask")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore repair <file> dry|apply §f— ").append(tr("sablefixcore.cmd.help_repair")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore repair-all dry|apply §f— ").append(tr("sablefixcore.cmd.help_repair_all")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore tickets-purge dry|apply §f— ").append(tr("sablefixcore.cmd.help_purge")), false);
-        src.sendSuccess(() -> Component.literal("§7/sablefixcore diag <x y z> §f— ").append(tr("sablefixcore.cmd.help_diag")), false);
-        src.sendSuccess(() -> Component.literal("§7/sfxpanel §f— ").append(tr("sablefixcore.cmd.help_panel")), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.help_title"), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore check §f— ").append(tr("SableFixCore.cmd.help_check")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore list §f— ").append(tr("SableFixCore.cmd.help_list")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore tickets §f— ").append(tr("SableFixCore.cmd.help_tickets")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore dump §f— ").append(tr("SableFixCore.cmd.help_dump")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore report §f— ").append(tr("SableFixCore.cmd.help_report")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore fix §f— ").append(tr("SableFixCore.cmd.help_fix")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore unmask §f— ").append(tr("SableFixCore.cmd.help_unmask")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore repair <file> dry|apply §f— ").append(tr("SableFixCore.cmd.help_repair")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore repair-all dry|apply §f— ").append(tr("SableFixCore.cmd.help_repair_all")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore tickets-purge dry|apply §f— ").append(tr("SableFixCore.cmd.help_purge")), false);
+        src.sendSuccess(() -> Component.literal("§7/sablefixcore diag <x y z> §f— ").append(tr("SableFixCore.cmd.help_diag")), false);
+        src.sendSuccess(() -> Component.literal("§7/sfxpanel §f— ").append(tr("SableFixCore.cmd.help_panel")), false);
         src.sendSuccess(() -> Component.literal("§7/sablefixcore backup list|del <name>|purge §f— ")
-                .append(tr("sablefixcore.cmd.help_backup")), false);
-        src.sendSuccess(() -> tr("sablefixcore.cmd.help_passive"), false);
-        src.sendSuccess(() -> tr("sablefixcore.cmd.help_qq"), false);
+                .append(tr("SableFixCore.cmd.help_backup")), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.help_passive"), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.help_qq"), false);
         return 1;
     }
 
@@ -466,39 +466,39 @@ public final class SfxCommands {
                 }
                 final String kindSummary = sb.toString();
                 server.execute(() -> {
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.check_sub",
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.check_sub",
                             r.scannedSlvlr(), dead, r.scannedSlvls(), bad), false);
                     if (kindSummary.isEmpty()) {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_damage_zero"), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_damage_zero"), false);
                     } else {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_damage",
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_damage",
                                 dmg.size(), kindSummary), false);
                         // 分类型处置指引：STALE_READONLY 是 unmask（repair 无效），
                         // TICKETS_STUCK 是 tickets-purge，其余走 repair（1.6.2）
                         boolean hasRepairable = byKind.containsKey("SUBLVL_DEAD");
                         boolean hasStale = byKind.containsKey("STALE_READONLY");
                         boolean hasTickets = byKind.containsKey("TICKETS_STUCK");
-                        if (hasStale) src.sendSuccess(() -> tr("sablefixcore.cmd.check_hint_stale"), false);
-                        if (hasTickets) src.sendSuccess(() -> tr("sablefixcore.cmd.check_hint_tickets"), false);
-                        if (hasRepairable) src.sendSuccess(() -> tr("sablefixcore.cmd.check_hint_repair"), false);
+                        if (hasStale) src.sendSuccess(() -> tr("SableFixCore.cmd.check_hint_stale"), false);
+                        if (hasTickets) src.sendSuccess(() -> tr("SableFixCore.cmd.check_hint_tickets"), false);
+                        if (hasRepairable) src.sendSuccess(() -> tr("SableFixCore.cmd.check_hint_repair"), false);
                         if (byKind.containsKey("SAVE_STALLED") && !hasRepairable && !hasStale && !hasTickets) {
-                            src.sendSuccess(() -> tr("sablefixcore.cmd.check_hint_stalled"), false);
+                            src.sendSuccess(() -> tr("SableFixCore.cmd.check_hint_stalled"), false);
                         }
                     }
                     if (!r.slvlr().isEmpty() || !r.slvls().isEmpty()) {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_list_hint"), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_list_hint"), false);
                     }
                     // 十轮审计#66：票据段用**本次实读**的结果（与登记簿同源）。
                     if (ftBroken) {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_tickets_broken"), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_tickets_broken"), false);
                     } else if (ft == null) {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_tickets_absent"), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_tickets_absent"), false);
                     } else {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.check_tickets_ok", ft.count()), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.check_tickets_ok", ft.count()), false);
                     }
                 });
             } catch (Exception e) {
-                server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.check_fail", e.getMessage())));
+                server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.check_fail", e.getMessage())));
                 SableFixMod.LOGGER.error("check 失败", e);
             }
         }));
@@ -513,7 +513,7 @@ public final class SfxCommands {
                 SubLevelScan.Report r = SubLevelScan.scan(dir);
                 server.execute(() -> {
                     if (r.slvlr().isEmpty() && r.slvls().isEmpty()) {
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.list_empty"), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.list_empty"), false);
                         return;
                     }
                     // 十轮审计#45：列表**必须限条数**——每条 sendSuccess 都在主线程做
@@ -528,22 +528,22 @@ public final class SfxCommands {
                         shown++;
                         // 十轮审计#4：参数必须是 String/Number/Boolean/Component——传 Path 会在
                         // 非 production 环境下被 TranslatableContents 构造器直接拒（IllegalArgumentException）。
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.list_slvlr",
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.list_slvlr",
                                 i.file().getFileName().toString(), i.deadPointers(), i.livePointers(), i.size()), false);
                     }
                     for (SubLevelScan.SlvlsIssue i : r.slvls()) {
                         if (shown >= LIMIT) { hidden++; continue; }
                         shown++;
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.list_slvls",
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.list_slvls",
                                 i.file().getFileName().toString(), i.badEntries(), i.size()), false);
                     }
                     if (hidden > 0) {
                         final int h = hidden;
-                        src.sendSuccess(() -> tr("sablefixcore.cmd.list_more", h), false);
+                        src.sendSuccess(() -> tr("SableFixCore.cmd.list_more", h), false);
                     }
                 });
             } catch (Exception e) {
-                server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.list_fail", e.getMessage())));
+                server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.list_fail", e.getMessage())));
             }
         }));
         return 1;
@@ -552,12 +552,12 @@ public final class SfxCommands {
     private static int tickets(CommandSourceStack src) {
         Path tf = TicketScan.ticketFile(src.getServer());
         if (!java.nio.file.Files.exists(tf)) {
-            src.sendSuccess(() -> tr("sablefixcore.cmd.tickets_none"), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.tickets_none"), false);
             return 0;
         }
         try {
             TicketScan.TicketInfo t = TicketScan.read(tf);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.tickets_ok", t.count(), t.fileSize()), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.tickets_ok", t.count(), t.fileSize()), false);
             // 十轮审计#45：uuid 列表**必须限条数**——票据文件解压上限 64MB，每条票据
             // 16 字节 → 理论可达百万级；forEach 每条一次 sendSuccess（主线程序列化+广播）
             // → **tick 卡死 + 客户端被刷爆**。列前 N 条，其余只报数量。
@@ -576,14 +576,14 @@ public final class SfxCommands {
             int hidden = Math.max(0, t.count() - shown);
             if (hidden > 0) {
                 final int h = hidden;
-                src.sendSuccess(() -> tr("sablefixcore.cmd.tickets_more", h), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.tickets_more", h), false);
             }
             // 明细一条都收集不到但权威条数 > 0 → 明确说明「明细不可解析」，别让用户以为命令坏了
             if (t.count() > 0 && uuids.isEmpty()) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.tickets_detail_unavailable"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.tickets_detail_unavailable"), false);
             }
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.tickets_fail", e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.tickets_fail", e.getMessage()));
         }
         return 0;
     }
@@ -608,7 +608,7 @@ public final class SfxCommands {
             // → 中文客户端看到的是 "loaded" 而不是 "已加载"。Component 作为 translatable 参数
             // 会在**客户端渲染时递归解析** → 本地化正确 ✅（MC 标准做法）。
             net.minecraft.network.chat.Component status = loaded
-                    ? tr("sablefixcore.diag.loaded") : tr("sablefixcore.diag.not_loaded");
+                    ? tr("SableFixCore.diag.loaded") : tr("SableFixCore.diag.not_loaded");
             final int fe = entities, fbe = blockEntities;
             final String fDim = level.dimension().location().toString();
             final int fCx = cx, fCz = cz;
@@ -616,14 +616,14 @@ public final class SfxCommands {
             // 原来把 x/z 拼成一个 "(x, z)" 只传 2 个参数 → 参数不足，MC 把整行退化成
             // 未替换的模板（控制台/RCON 实测看到 "Chunk diag [%s, %s]: %s"）。
             // 现在按占位符个数逐个传，括号由 lang 文本提供。
-            src.sendSuccess(() -> tr("sablefixcore.cmd.diag_header",
+            src.sendSuccess(() -> tr("SableFixCore.cmd.diag_header",
                     String.valueOf(fCx * 16), String.valueOf(fCz * 16), status), false);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.diag_dim", fDim), false);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.diag_entities", fe), false);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.diag_be", fbe), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.diag_dim", fDim), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.diag_entities", fe), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.diag_be", fbe), false);
             return 1;
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.diag_fail", e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.diag_fail", e.getMessage()));
             SableFixMod.LOGGER.error("diag 命令失败", e);
         }
         return 0;
@@ -649,8 +649,8 @@ public final class SfxCommands {
             final boolean ok = out != null;
             final String fileName = ok ? out.getFileName().toString() : "";
             server.execute(() -> {
-                if (ok) src.sendSuccess(() -> tr("sablefixcore.cmd.dump_ok", fileName), false);
-                else src.sendFailure(tr("sablefixcore.cmd.dump_fail"));
+                if (ok) src.sendSuccess(() -> tr("SableFixCore.cmd.dump_ok", fileName), false);
+                else src.sendFailure(tr("SableFixCore.cmd.dump_fail"));
             });
         });
         return 0;
@@ -664,35 +664,35 @@ public final class SfxCommands {
         Path tf = TicketScan.ticketFile(src.getServer());
         try {
             if (!java.nio.file.Files.exists(tf)) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.tickets_none"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.tickets_none"), false);
                 return 0;
             }
             int n = TicketPurge.count(tf);
             if (n == 0) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.purge_zero"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.purge_zero"), false);
                 return 0;
             }
             if (!doApply) {
-                src.sendSuccess(() -> tr("sablefixcore.cmd.purge_plan", n), false);
-                src.sendSuccess(() -> tr("sablefixcore.cmd.purge_dry_hint"), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.purge_plan", n), false);
+                src.sendSuccess(() -> tr("SableFixCore.cmd.purge_dry_hint"), false);
                 return 1;
             }
             Path backup = TicketPurge.purge(tf);
             // 十轮审计#68：purge 改变了票据文件 → 面板缓存必须作废。
             // 否则 TTL（60s）内面板仍显示**旧**票据数（与 /sablefixcore tickets 的输出对不上）。
             dev.sfx.sablefixcore.net.ServerHandlers.resetScanCache();
-            src.sendSuccess(() -> tr("sablefixcore.cmd.purge_done", n, backup.toString()), false);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.purge_restart_hint"), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.purge_done", n, backup.toString()), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.purge_restart_hint"), false);
             return 1;
         } catch (java.nio.file.FileSystemException e) {
-            src.sendFailure(tr("sablefixcore.cmd.purge_locked", tf.getFileName().toString()));
+            src.sendFailure(tr("SableFixCore.cmd.purge_locked", tf.getFileName().toString()));
             SableFixMod.LOGGER.warn("tickets-purge: file locked", e);
         } catch (java.io.FileNotFoundException e) {
             // 兼容性审计：同 repair——Windows 可读共享句柄下的占用语义
-            src.sendFailure(tr("sablefixcore.cmd.purge_locked", tf.getFileName().toString()));
+            src.sendFailure(tr("SableFixCore.cmd.purge_locked", tf.getFileName().toString()));
             SableFixMod.LOGGER.warn("tickets-purge: file in use", e);
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.purge_fail", e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.purge_fail", e.getMessage()));
             SableFixMod.LOGGER.error("tickets-purge failed", e);
         }
         return 0;
@@ -708,20 +708,20 @@ public final class SfxCommands {
                 dev.sfx.sablefixcore.net.ServerHandlers.listBackups(server);
         Path backupDir = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
                 .resolve("backups").resolve("sablefixcore");
-        src.sendSuccess(() -> tr("sablefixcore.cmd.backup_dir", backupDir.toString()), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.backup_dir", backupDir.toString()), false);
         if (rows.isEmpty()) {
-            src.sendSuccess(() -> tr("sablefixcore.cmd.backup_none"), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.backup_none"), false);
             return 1;
         }
-        src.sendSuccess(() -> tr("sablefixcore.cmd.backup_count", rows.size()), false);
+        src.sendSuccess(() -> tr("SableFixCore.cmd.backup_count", rows.size()), false);
         int shown = Math.min(rows.size(), 8);
         for (int i = 0; i < shown; i++) {
             dev.sfx.sablefixcore.net.NetHandler.PanelData.BackupRow b = rows.get(i);
-            src.sendSuccess(() -> tr("sablefixcore.cmd.backup_row", b.name(), dev.sfx.sablefixcore.client.ui.Format.fmtSize(b.size()),
+            src.sendSuccess(() -> tr("SableFixCore.cmd.backup_row", b.name(), dev.sfx.sablefixcore.client.ui.Format.fmtSize(b.size()),
                     fmtAge(b.ageMs())), false);
         }
         if (rows.size() > shown) {
-            src.sendSuccess(() -> tr("sablefixcore.panel.backups_more", rows.size() - shown), false);
+            src.sendSuccess(() -> tr("SableFixCore.panel.backups_more", rows.size() - shown), false);
         }
         return 1;
     }
@@ -735,17 +735,17 @@ public final class SfxCommands {
             // 十轮审计#69：删了备份 → 面板的备份管理页（数据来自 CachedScan.backups 快照）
             // 仍会列出**已删除的备份**（TTL 60s 内）→ 作废缓存，下开面板重扫。
             dev.sfx.sablefixcore.net.ServerHandlers.resetScanCache();
-            src.sendSuccess(() -> tr("sablefixcore.cmd.backup_del_done", name), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.backup_del_done", name), false);
             return 1;
         } catch (java.nio.file.NoSuchFileException e) {
-            src.sendFailure(tr("sablefixcore.cmd.backup_del_not_found", name));
+            src.sendFailure(tr("SableFixCore.cmd.backup_del_not_found", name));
             return 0;
         } catch (java.nio.file.FileSystemException e) {
-            src.sendFailure(tr("sablefixcore.cmd.backup_del_locked", name));
+            src.sendFailure(tr("SableFixCore.cmd.backup_del_locked", name));
             SableFixMod.LOGGER.warn("backup-del locked: {}", name, e);
             return 0;
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.backup_del_fail", e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.backup_del_fail", e.getMessage()));
             SableFixMod.LOGGER.error("backup-del failed: {}", name, e);
             return 0;
         }
@@ -759,14 +759,14 @@ public final class SfxCommands {
             int n = dev.sfx.sablefixcore.net.ServerHandlers.purgeBackups(src.getServer());
             // 十轮审计#69：同 backupDel —— 删除了备份就要作废面板缓存
             if (n > 0) dev.sfx.sablefixcore.net.ServerHandlers.resetScanCache();
-            src.sendSuccess(() -> tr("sablefixcore.cmd.backup_purge_done", n), false);
+            src.sendSuccess(() -> tr("SableFixCore.cmd.backup_purge_done", n), false);
             return 1;
         } catch (java.nio.file.FileSystemException e) {
-            src.sendFailure(tr("sablefixcore.cmd.backup_purge_locked"));
+            src.sendFailure(tr("SableFixCore.cmd.backup_purge_locked"));
             SableFixMod.LOGGER.warn("backup-purge locked", e);
             return 0;
         } catch (Exception e) {
-            src.sendFailure(tr("sablefixcore.cmd.backup_purge_fail", e.getMessage()));
+            src.sendFailure(tr("SableFixCore.cmd.backup_purge_fail", e.getMessage()));
             SableFixMod.LOGGER.error("backup-purge failed", e);
             return 0;
         }
@@ -783,12 +783,12 @@ public final class SfxCommands {
             try {
                 Path out = dev.sfx.sablefixcore.scan.DiagReport.write(server);
                 server.execute(() -> {
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.report_done", out.toString()), false);
-                    src.sendSuccess(() -> tr("sablefixcore.cmd.report_hint"), false);
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.report_done", out.toString()), false);
+                    src.sendSuccess(() -> tr("SableFixCore.cmd.report_hint"), false);
                 });
             } catch (Exception e) {
                 SableFixMod.LOGGER.error("report 生成失败", e);
-                server.execute(() -> src.sendFailure(tr("sablefixcore.cmd.report_fail", e.getMessage())));
+                server.execute(() -> src.sendFailure(tr("SableFixCore.cmd.report_fail", e.getMessage())));
             }
         });
         return 1;
