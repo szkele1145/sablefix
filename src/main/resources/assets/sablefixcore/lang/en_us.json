@@ -1,4 +1,4 @@
-﻿{
+{
   "SableFixCore.panel.title": "Sable Fix Core",
   "SableFixCore.panel.tab.home": "Overview",
   "SableFixCore.panel.tab.health": "Save Check",
@@ -199,6 +199,7 @@
   "SableFixCore.cmd.backup_row": "§7%s §f%s §7(age: %s)",
   "SableFixCore.cmd.backup_dir": "Backup dir: %s",
   "SableFixCore.cmd.backup_del_done": "Deleted backup: %s",
+  "SableFixCore.cmd.backup_del_not_found": "Backup not found: %s",
   "SableFixCore.cmd.backup_del_fail": "Delete backup failed: %s",
   "SableFixCore.cmd.backup_del_locked": "Delete backup locked: %s (may be held by the game or another process, try again later)",
   "SableFixCore.cmd.backup_purge_done": "Purged %s backup(s)",
