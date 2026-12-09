@@ -482,34 +482,25 @@ public class SfxPanelScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        if (tab == 5) {
-            // 五轮审计#2：原来只 clamp 下界，logScroll 可无限增长——超上限后 start 被压到 0
-            // （视口突跳回最旧日志），且 logScroll/logMax > 1 会把滑块算出轨道外。
-            // 六轮审计#1：extent 由 render 登记、早退帧被 resetFrameHits 回收为 0；
-            // 此时 max 会算成 0 把用户偏移夹没，所以先判「本帧有没有可滚内容」。
-            if (logMax <= 0) return true;
+        // 只有本帧真正有可滚内容时才消费滚轮；否则让事件传给下层（游戏世界等）。
+        // ticketRowsBottom / browseRowsBottom / aboutAvailH / logMax 均由 render 每帧重新登记、
+        // 早退帧被 resetFrameHits 回收为 0，故这里用 > 0 判「本帧有没有可滚内容」，
+        // 避免 data == null / scanning / 窗口太矮 时把滚轮吞掉。
+        if (tab == 5 && logMax > 0) {
             logScroll = Math.max(0, Math.min(logMax, logScroll - dy * 3));
             return true;
         }
-        if (tab == 4) {
-            // GUI 审计#5：render 实测 rowsBottom 记录到字段——旧硬编码 height-44 在
-            // purgeMsg 横幅显示期间（cy2+=26）与实际差 22px（恰一行行高，最后一行滚不出来）
-            if (ticketRowsBottom <= 0) return true;
+        if (tab == 4 && ticketRowsBottom > 0) {
             int max = Math.max(0, ticketContentBottom - ticketRowsBottom);
             ticketScroll = Math.max(0, Math.min(max, ticketScroll - (int) (dy * 24)));
             return true;
         }
-        if (tab == 2) {
-            // 五轮审计#3：原来在此重算一份 rowsBottom 硬编码副本（曾与 render 漂移 22px，同类问题
-            // 见 GUI 审计#5 的 ticket 页）。改为直接用 render 记录的实测可视底端。
-            if (browseRowsBottom <= 0) return true;
+        if (tab == 2 && browseRowsBottom > 0) {
             int max = Math.max(0, browseContentBottom - browseRowsBottom);
             browseScroll = Math.max(0, Math.min(max, browseScroll - (int) (dy * 24)));
             return true;
         }
-        if (tab == 6) {
-            // 上限 = 内容底端 - 可视底端（render 时记录）
-            if (aboutAvailH <= 0) return true;
+        if (tab == 6 && aboutAvailH > 0) {
             double max = Math.max(0, aboutContentH - aboutAvailH + 4);
             aboutScroll = Math.max(0, Math.min(max, aboutScroll - dy * 4));
             return true;
