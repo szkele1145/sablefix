@@ -28,9 +28,9 @@ import static dev.sfx.sablefixcore.client.ui.Widgets.roundRect;
 public class SfxPanelScreen extends Screen {
 
     private static final String[] TAB_KEYS = {
-            "sablefixcore.panel.tab.home", "sablefixcore.panel.tab.health", "sablefixcore.panel.tab.browse",
-            "sablefixcore.panel.tab.diag", "sablefixcore.panel.tab.watch", "sablefixcore.panel.tab.log",
-            "sablefixcore.panel.tab.about"};
+            "SableFixCore.panel.tab.home", "SableFixCore.panel.tab.health", "SableFixCore.panel.tab.browse",
+            "SableFixCore.panel.tab.diag", "SableFixCore.panel.tab.watch", "SableFixCore.panel.tab.log",
+            "SableFixCore.panel.tab.about"};
     private static final int SIDE_X = 8, SIDE_W = 108;
     private static final int NAV_TOP = 38, NAV_H = 20, NAV_GAP = 3;
 
@@ -643,8 +643,8 @@ public class SfxPanelScreen extends Screen {
         g.drawString(font, SableFixMod.VERSION, SIDE_X + font.width("Sable Fix Core ") + 4, 9, withA(FAINT, alpha), false);
 
         // 右上：刷新 / 关闭
-        topBtn(g, mx, my, width - 146, L("sablefixcore.panel.refresh"), alpha);
-        topBtn(g, mx, my, width - 74, L("sablefixcore.panel.close"), alpha);
+        topBtn(g, mx, my, width - 146, L("SableFixCore.panel.refresh"), alpha);
+        topBtn(g, mx, my, width - 74, L("SableFixCore.panel.close"), alpha);
     }
 
     private void topBtn(GuiGraphics g, int mx, int my, int x, String label, int alpha) {
@@ -683,21 +683,21 @@ public class SfxPanelScreen extends Screen {
         String v0 = fmtDur(data.uptimeMs());
         String v1 = data.lastTickGapMs() + " ms";
         String v2 = String.valueOf(data.dumpCount());
-        String v3 = data.ticketCount() < 0 ? L("sablefixcore.panel.ticket_fail") : String.valueOf(data.ticketCount());
+        String v3 = data.ticketCount() < 0 ? L("SableFixCore.panel.ticket_fail") : String.valueOf(data.ticketCount());
         int c3 = data.ticketCount() < 0 ? BAD : ACC;
         if (w >= 420) {
             int cw = (w - 30) / 4;
-            statCard(g, x, cy, cw, ch, L("sablefixcore.panel.uptime"), v0, TEXT, 1.0f, a, mx, my);
-            statCard(g, x + cw + 10, cy, cw, ch, L("sablefixcore.panel.tick_gap"), v1, tickOk ? OK : BAD, 1.0f, a, mx, my);
-            statCard(g, x + (cw + 10) * 2, cy, cw, ch, L("sablefixcore.panel.dump_count"), v2, data.dumpCount() == 0 ? OK : WARN, 1.0f, a, mx, my);
-            statCard(g, x + (cw + 10) * 3, cy, cw, ch, L("sablefixcore.panel.tickets"), v3, c3, 1.0f, a, mx, my);
+            statCard(g, x, cy, cw, ch, L("SableFixCore.panel.uptime"), v0, TEXT, 1.0f, a, mx, my);
+            statCard(g, x + cw + 10, cy, cw, ch, L("SableFixCore.panel.tick_gap"), v1, tickOk ? OK : BAD, 1.0f, a, mx, my);
+            statCard(g, x + (cw + 10) * 2, cy, cw, ch, L("SableFixCore.panel.dump_count"), v2, data.dumpCount() == 0 ? OK : WARN, 1.0f, a, mx, my);
+            statCard(g, x + (cw + 10) * 3, cy, cw, ch, L("SableFixCore.panel.tickets"), v3, c3, 1.0f, a, mx, my);
         } else {
             int cw = (w - 10) / 2;
-            statCard(g, x, cy, cw, ch, L("sablefixcore.panel.uptime"), v0, TEXT, 0.95f, a, mx, my);
-            statCard(g, x + cw + 10, cy, cw, ch, L("sablefixcore.panel.tick_gap"), v1, tickOk ? OK : BAD, 0.95f, a, mx, my);
+            statCard(g, x, cy, cw, ch, L("SableFixCore.panel.uptime"), v0, TEXT, 0.95f, a, mx, my);
+            statCard(g, x + cw + 10, cy, cw, ch, L("SableFixCore.panel.tick_gap"), v1, tickOk ? OK : BAD, 0.95f, a, mx, my);
             int row2 = cy + ch + 8;
-            statCard(g, x, row2, cw, ch, L("sablefixcore.panel.dump_count"), v2, data.dumpCount() == 0 ? OK : WARN, 0.95f, a, mx, my);
-            statCard(g, x + cw + 10, row2, cw, ch, L("sablefixcore.panel.tickets"), v3, c3, 0.95f, a, mx, my);
+            statCard(g, x, row2, cw, ch, L("SableFixCore.panel.dump_count"), v2, data.dumpCount() == 0 ? OK : WARN, 0.95f, a, mx, my);
+            statCard(g, x + cw + 10, row2, cw, ch, L("SableFixCore.panel.tickets"), v3, c3, 0.95f, a, mx, my);
             cy = row2;   // 修正：2x2 时第二行卡片底端才是维度表的起点（原来只加一次且漏掉 ch 高度）
         }
 
@@ -706,7 +706,7 @@ public class SfxPanelScreen extends Screen {
         int rowH = 15;
         int th = 22 + data.dims().size() * rowH + 6;
         roundRect(g, x, ty, w, th, 10, CARD, BORDER | a);
-        g.drawString(font, L("sablefixcore.panel.dims"), x + 12, ty + 8, withA(DIM, a), false);
+        g.drawString(font, L("SableFixCore.panel.dims"), x + 12, ty + 8, withA(DIM, a), false);
         int ly = ty + 22;
         int chkX = x + w - 70;   // 区块列
         int entX = x + w - 150;  // 实体列
@@ -717,8 +717,8 @@ public class SfxPanelScreen extends Screen {
             dtr(g, String.valueOf(d.chunks()), chkX, ly, 66, withA(DIM, a), false);
             ly += rowH;
         }
-        g.drawString(font, L("sablefixcore.panel.entities"), entX, ty + 8, withA(FAINT, a), false);
-        g.drawString(font, L("sablefixcore.panel.chunks"), chkX, ty + 8, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.entities"), entX, ty + 8, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.chunks"), chkX, ty + 8, withA(FAINT, a), false);
 
         // 底部横幅（剩余空间才画）——dead 合计用 onData 预计算（GUI 审计#6）
         long dead = statDeadTotal;
@@ -732,13 +732,13 @@ public class SfxPanelScreen extends Screen {
                     : (agoMs / 3_600_000) + "h";
             if (by + 26 <= y + h) {
                 banner(g, x, by, w, 26, false,
-                        L("sablefixcore.panel.stall_recent", ago, data.dumpCount()), a);
+                        L("SableFixCore.panel.stall_recent", ago, data.dumpCount()), a);
                 by += 32;
             }
         }
         if (by + 26 <= y + h) {
             banner(g, x, by, w, 26, dead == 0,
-                    dead == 0 ? L("sablefixcore.panel.all_ok") : L("sablefixcore.panel.dead_found", dead), a);
+                    dead == 0 ? L("SableFixCore.panel.all_ok") : L("SableFixCore.panel.dead_found", dead), a);
         }
     }
 
@@ -746,10 +746,10 @@ public class SfxPanelScreen extends Screen {
     private void pageHealth(GuiGraphics g, int x, int y, int w, int h, int mx, int my, int a) {
         if (data == null) { loadingCard(g, x, y, a); return; }
         if (data.scanning()) { scanningCard(g, x, y, a); return; }
-        title(g, x, y, L("sablefixcore.panel.tab.health"), a);
+        title(g, x, y, L("SableFixCore.panel.tab.health"), a);
         int issues = statIssueFiles;   // onData 预计算（GUI 审计#6）
         banner(g, x, y + 16, w, 26, issues == 0,
-                issues == 0 ? L("sablefixcore.panel.health_ok") : L("sablefixcore.panel.health_issues", issues), a);
+                issues == 0 ? L("SableFixCore.panel.health_ok") : L("SableFixCore.panel.health_issues", issues), a);
 
         // 修复结果横幅（apply/dry 返回后显示，直到切页或刷新）
         int by = y + 48;
@@ -763,7 +763,7 @@ public class SfxPanelScreen extends Screen {
         int cardH = h - (ly - y) - 4;
         if (cardH < 30) return;
         roundRect(g, x, ly, w, cardH, 10, CARD, BORDER | a);
-        g.drawString(font, L("sablefixcore.panel.bad_files"), x + 12, ly + 8, withA(DIM, a), false);
+        g.drawString(font, L("SableFixCore.panel.bad_files"), x + 12, ly + 8, withA(DIM, a), false);
 
         // 列位置：为右侧修复按钮留 58px
         int btnX = x + w - 66;
@@ -787,7 +787,7 @@ public class SfxPanelScreen extends Screen {
             boolean hov = inBox(mx, my, btnX, iy - 4, 58, 18);
             int bfill = confirm ? (hov ? 0x66E05D5D : 0x40E05D5D) : (hov ? 0x3F7DBAFF : 0x227DBAFF);
             roundRect(g, btnX, iy - 4, 58, 18, 6, bfill, withA(confirm ? BAD : ACC, a));
-            String bl = L(confirm ? "sablefixcore.panel.repair_confirm" : "sablefixcore.panel.repair_btn");
+            String bl = L(confirm ? "SableFixCore.panel.repair_confirm" : "SableFixCore.panel.repair_btn");
             int bw = font.width(bl);
             if (bw <= 54) {
                 g.drawString(font, bl, btnX + (58 - bw) / 2, iy + 1, withA(confirm ? BAD : TEXT, a), false);
@@ -798,9 +798,9 @@ public class SfxPanelScreen extends Screen {
             iy += 24;
         }
         if (shown == 0) {
-            g.drawString(font, L("sablefixcore.panel.no_fix_needed"), x + 12, iy, withA(OK, a), false);
+            g.drawString(font, L("SableFixCore.panel.no_fix_needed"), x + 12, iy, withA(OK, a), false);
         }
-        g.drawString(font, L("sablefixcore.panel.readonly_note"), x + 12, ly + cardH - 14, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.readonly_note"), x + 12, ly + cardH - 14, withA(FAINT, a), false);
 
         // ---- 备份管理卡片（新功能）：修复/清理的自动备份清单，新→旧，最新 8 条 ----
         var backups = data.backups();
@@ -813,7 +813,7 @@ public class SfxPanelScreen extends Screen {
             int shown2 = 0;
             int byy = iy + 14;
             if (byy + 12 <= limit) {        // 回归自审#9：标题同款边界检查（坏文件满列表时防溢出）
-                g.drawString(font, L("sablefixcore.panel.backups_title"), x + 12, byy, withA(DIM, a), false);
+                g.drawString(font, L("SableFixCore.panel.backups_title"), x + 12, byy, withA(DIM, a), false);
             }
             byy += 12;
             for (var b : backups) {
@@ -830,7 +830,7 @@ public class SfxPanelScreen extends Screen {
             // 磁盘被吃掉几 GB 却不知情。backupTotal 由服务端给出真实总数。
             int total = Math.max(data.backupTotal(), backups.size());
             if (total > shown2 && byy + 12 <= limit) {
-                dtr(g, L("sablefixcore.panel.backups_more", total - shown2), x + 28, byy, w - 60, withA(FAINT, a), false);
+                dtr(g, L("SableFixCore.panel.backups_more", total - shown2), x + 28, byy, w - 60, withA(FAINT, a), false);
             }
         }
     }
@@ -867,7 +867,7 @@ public class SfxPanelScreen extends Screen {
             }
             repairDryFile = r.file();
             repairConfirmFile = r.file();
-            String plan = L("sablefixcore.panel.repair_plan_gui", r.slots(), r.preview());
+            String plan = L("SableFixCore.panel.repair_plan_gui", r.slots(), r.preview());
             // 五轮审计#5：repairMsg 用 dtr 单行渲染，'\n' 不换行会把后半段截成省略号
             // （plan 槽数+预览丢失）——改为单行 "note — plan" 连接
             repairMsg = note.isEmpty() ? plan : (note + " — " + plan);
@@ -875,7 +875,7 @@ public class SfxPanelScreen extends Screen {
         } else {
             repairConfirmFile = null;
             repairDryFile = null;
-            repairMsg = L("sablefixcore.panel.repair_done_gui", r.slots());
+            repairMsg = L("SableFixCore.panel.repair_done_gui", r.slots());
             repairMsgOk = true;
             var p = Minecraft.getInstance().player;
             if (p != null)
@@ -908,11 +908,11 @@ public class SfxPanelScreen extends Screen {
             purgeConfirm = true;
             // 八轮审计#1：复活死键 purge_plan_gui——它带自动备份提示与二次点击引导，
             // 当年被简化版 purge_plan 顶替后一直未被引用。确认流由 purgeConfirm 保证，文案替换无行为变化。
-            purgeMsg = L("sablefixcore.panel.purge_plan_gui", r.count());
+            purgeMsg = L("SableFixCore.panel.purge_plan_gui", r.count());
             purgeMsgOk = true;
         } else {
             purgeConfirm = false;
-            purgeMsg = L("sablefixcore.panel.purge_done_gui", r.count());
+            purgeMsg = L("SableFixCore.panel.purge_done_gui", r.count());
             purgeMsgOk = true;
             var p = Minecraft.getInstance().player;
             if (p != null)
@@ -948,8 +948,8 @@ public class SfxPanelScreen extends Screen {
 
     private void cycleBrowseFilter(double mx, int x, int ly, int w) {
         // 与 render 同款动态宽度：label 实宽 + padding，命中才准确
-        String[] fLabels = { L("sablefixcore.panel.filter_all"), L("sablefixcore.panel.filter_bad"), L("sablefixcore.panel.filter_ok") };
-        String[] sLabels = { L("sablefixcore.panel.sort_name"), L("sablefixcore.panel.sort_size"), L("sablefixcore.panel.sort_dead") };
+        String[] fLabels = { L("SableFixCore.panel.filter_all"), L("SableFixCore.panel.filter_bad"), L("SableFixCore.panel.filter_ok") };
+        String[] sLabels = { L("SableFixCore.panel.sort_name"), L("SableFixCore.panel.sort_size"), L("SableFixCore.panel.sort_dead") };
         int fTotal = 0, sTotal = 0;
         for (String s : fLabels) fTotal += font.width(s) + 18;
         for (String s : sLabels) sTotal += font.width(s) + 26;
@@ -994,12 +994,12 @@ public class SfxPanelScreen extends Screen {
     private void pageBrowse(GuiGraphics g, int x, int y, int w, int h, int mx, int my, int a) {
         if (data == null) { loadingCard(g, x, y, a); return; }
         if (data.scanning()) { scanningCard(g, x, y, a); return; }
-        title(g, x, y, L("sablefixcore.panel.tab.browse"), a);
+        title(g, x, y, L("SableFixCore.panel.tab.browse"), a);
 
         // 过滤 chips 行（y+16）—— 宽度自适应标签（中文 4 字 + 方向箭头会超 54px）
         int fy = y + 16;
-        String[] fLabels = { L("sablefixcore.panel.filter_all"), L("sablefixcore.panel.filter_bad"), L("sablefixcore.panel.filter_ok") };
-        String[] sLabels = { L("sablefixcore.panel.sort_name"), L("sablefixcore.panel.sort_size"), L("sablefixcore.panel.sort_dead") };
+        String[] fLabels = { L("SableFixCore.panel.filter_all"), L("SableFixCore.panel.filter_bad"), L("SableFixCore.panel.filter_ok") };
+        String[] sLabels = { L("SableFixCore.panel.sort_name"), L("SableFixCore.panel.sort_size"), L("SableFixCore.panel.sort_dead") };
         int chipH = 18;
         int fTotal = 0, sTotal = 0;
         for (String s : fLabels) fTotal += font.width(s) + 18;
@@ -1044,17 +1044,17 @@ public class SfxPanelScreen extends Screen {
         int sizeX = x + w * 46 / 100, liveX = x + w * 66 / 100, stX = x + w * 82 / 100;
         int nameMax = sizeX - (x + 16) - 10;
         int hy = ly + 6;
-        g.drawString(font, L("sablefixcore.panel.col_file"), x + 16, hy, withA(FAINT, a), false);
-        g.drawString(font, L("sablefixcore.panel.col_size"), sizeX, hy, withA(FAINT, a), false);
-        g.drawString(font, L("sablefixcore.panel.col_live"), liveX, hy, withA(FAINT, a), false);
-        g.drawString(font, L("sablefixcore.panel.col_status"), stX, hy, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.col_file"), x + 16, hy, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.col_size"), sizeX, hy, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.col_live"), liveX, hy, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.col_status"), stX, hy, withA(FAINT, a), false);
         // 十轮审计#74：标题右侧显示文件**总数**（服务端真实数量，非下发截断值）。
         // 超过下发上限（512）时明确说「只显示前 N 个」——否则用户滚动到底以为看全了，
         // 漏掉的文件（含可能有问题的）永远看不到。
         int fileTotalReal = Math.max(data.fileTotal(), data.files().size());
         String fileCt = fileTotalReal > data.files().size()
-                ? L("sablefixcore.panel.list_truncated", data.files().size(), fileTotalReal)
-                : L("sablefixcore.panel.file_count", fileTotalReal);
+                ? L("SableFixCore.panel.list_truncated", data.files().size(), fileTotalReal)
+                : L("SableFixCore.panel.file_count", fileTotalReal);
         g.drawString(font, fileCt, x + w - 16 - font.width(fileCt), hy, withA(FAINT, a), false);
 
         // 行区滚动裁剪
@@ -1087,13 +1087,13 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
                     // （服务端只有 en_us，预渲染会把中文客户端的汇总行变成英文）。
                     // 服务端下发 name="" + live=健康数；这里用本地语言还原文案。
                     String rowText = f.size() < 0
-                            ? L("sablefixcore.panel.browse_healthy", Math.max(0, f.live()))
+                            ? L("SableFixCore.panel.browse_healthy", Math.max(0, f.live()))
                             : f.name();
                     dtr(g, rowText, x + 16, iy, nameMax, withA(bad ? BAD : (f.size() < 0 ? FAINT : TEXT), a), false);
                     if (f.size() >= 0) {
                         dtr(g, fmtSize(f.size()), sizeX, iy, liveX - sizeX - 8, withA(DIM, a), false);
                         if (f.live() >= 0) dtr(g, String.valueOf(f.live()), liveX, iy, stX - liveX - 8, withA(DIM, a), false);
-                        dtr(g, L(bad ? "sablefixcore.panel.status_bad" : "sablefixcore.panel.status_ok"), stX, iy, w - (stX - x) - 16, withA(bad ? BAD : OK, a), false);
+                        dtr(g, L(bad ? "SableFixCore.panel.status_bad" : "SableFixCore.panel.status_ok"), stX, iy, w - (stX - x) - 16, withA(bad ? BAD : OK, a), false);
                     }
                 }
             }
@@ -1117,12 +1117,12 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
 
     // ---- 诊断 ----
     private void pageDiag(GuiGraphics g, int x, int y, int w, int h, int mx, int my, int a) {
-        title(g, x, y, L("sablefixcore.panel.tab.diag"), a);
+        title(g, x, y, L("SableFixCore.panel.tab.diag"), a);
         g.drawString(font, "X", diagIx - 10, 48, withA(FAINT, 0xFFFFFFFF), false);
         g.drawString(font, "Z", diagIx + diagBoxW + 4, 48, withA(FAINT, 0xFFFFFFFF), false);
         boolean hov = inBox(mx, my, diagBtnX, diagBtnY, 46, 18);
         roundRect(g, diagBtnX, diagBtnY, 46, 18, 8, hov ? 0x557DBAFF : 0x2A7DBAFF, ACC);
-        String diagLabel = L("sablefixcore.panel.diag");
+        String diagLabel = L("SableFixCore.panel.diag");
         g.drawString(font, diagLabel, diagBtnX + (46 - font.width(diagLabel)) / 2, diagBtnY + 5,
                 withA(0xFF0B1420, 0xFFFFFFFF), false);
 
@@ -1131,7 +1131,7 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         if (cardH < 30) return;
         roundRect(g, x, cy2, w, cardH, 10, CARD, BORDER | a);
         if (diagRes == null) {
-            g.drawString(font, L("sablefixcore.panel.diag_wait"), x + 16, cy2 + 14, withA(FAINT, a), false);
+            g.drawString(font, L("SableFixCore.panel.diag_wait"), x + 16, cy2 + 14, withA(FAINT, a), false);
             return;
         }
         boolean loaded = diagRes.loaded();
@@ -1141,11 +1141,11 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         dot(g, x + 22, cy2 + 18, 5, withA(statusColor, a));
         // GUI审计#6：状态行在结果到达时格式化一次（onDiag），render 每帧不再拼 5-6 个临时对象
         dtr(g, diagStatusLine, x + 34, cy2 + 12, w - 48, withA(statusColor, a), false);
-        g.drawString(font, L("sablefixcore.panel.diag_dim"), x + 22, cy2 + 40, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.diag_dim"), x + 22, cy2 + 40, withA(FAINT, a), false);
         dtr(g, diagRes.dim(), x + 90, cy2 + 40, w - 104, withA(TEXT, a), false);
-        g.drawString(font, L("sablefixcore.panel.entities"), x + 22, cy2 + 58, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.entities"), x + 22, cy2 + 58, withA(FAINT, a), false);
         g.drawString(font, String.valueOf(diagRes.entities()), x + 90, cy2 + 58, withA(TEXT, a), false);
-        g.drawString(font, L("sablefixcore.panel.diag_be"), x + 22, cy2 + 76, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.diag_be"), x + 22, cy2 + 76, withA(FAINT, a), false);
         g.drawString(font, String.valueOf(diagRes.blockEntities()), x + 90, cy2 + 76, withA(TEXT, a), false);
         // 十轮审计#64：输入框改了但没点「诊断」时，下面显示的仍是**上一次**的坐标的结果。
         // 状态行里虽有旧坐标（"(x, z)"），但那是括号里的小字，管理员读实体数/方块数时
@@ -1155,7 +1155,7 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         // 会画到**卡片外**（原隐含门槛是「方块实体」行的 85，被本行抬到 103）。
         // 窗口太矮时宁可不提示（数据本身没变，少一行说明好过画到框外）。
         if (diagParamsChanged() && cardH >= 104) {
-            g.drawString(font, L("sablefixcore.panel.diag_stale"), x + 22, cy2 + 94, withA(WARN, a), false);
+            g.drawString(font, L("SableFixCore.panel.diag_stale"), x + 22, cy2 + 94, withA(WARN, a), false);
         }
     }
 
@@ -1178,11 +1178,11 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
     private void pageWatch(GuiGraphics g, int x, int y, int w, int h, int mx, int my, int a) {
         if (data == null) { loadingCard(g, x, y, a); return; }
         if (data.scanning()) { scanningCard(g, x, y, a); return; }
-        title(g, x, y, L("sablefixcore.panel.tab.watch"), a);
+        title(g, x, y, L("SableFixCore.panel.tab.watch"), a);
         boolean ok = data.lastTickGapMs() < 500;
         banner(g, x, y + 16, w, 26, ok,
-                ok ? L("sablefixcore.panel.watch_ok", data.lastTickGapMs())
-                   : L("sablefixcore.panel.watch_lag", data.lastTickGapMs()), a);
+                ok ? L("SableFixCore.panel.watch_ok", data.lastTickGapMs())
+                   : L("SableFixCore.panel.watch_lag", data.lastTickGapMs()), a);
 
         int cy2 = y + 50;
         // 票据清理结果横幅（dry/apply 返回后显示）
@@ -1198,25 +1198,25 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         if (tickH < 30) return;   // 窗口太矮就不画下半（防负高度出界）
 
         roundRect(g, x, cy2, w, infoH, 10, CARD, BORDER | a);
-        infoRow(g, x, w, cy2 + 10, L("sablefixcore.panel.watch_threshold"), L("sablefixcore.panel.watch_threshold_val"), a);
-        infoRow(g, x, w, cy2 + 28, L("sablefixcore.panel.watch_dumps"), Integer.toString(data.dumpCount()), a);
-        infoRow(g, x, w, cy2 + 46, L("sablefixcore.panel.watch_file"), "logs/sablefixcore/threaddump-*.txt", a);
-        infoRow(g, x, w, cy2 + 64, L("sablefixcore.panel.watch_manual"), "/sablefixcore dump", a);
+        infoRow(g, x, w, cy2 + 10, L("SableFixCore.panel.watch_threshold"), L("SableFixCore.panel.watch_threshold_val"), a);
+        infoRow(g, x, w, cy2 + 28, L("SableFixCore.panel.watch_dumps"), Integer.toString(data.dumpCount()), a);
+        infoRow(g, x, w, cy2 + 46, L("SableFixCore.panel.watch_file"), "logs/sablefixcore/threaddump-*.txt", a);
+        infoRow(g, x, w, cy2 + 64, L("SableFixCore.panel.watch_manual"), "/sablefixcore dump", a);
 
         roundRect(g, x, ty, w, tickH, 10, CARD, BORDER | a);
         // 聚合统计（GUI 审计#4）：onData 预聚合一次，render 只读——原实现每帧
         // new LinkedHashMap + 全量 merge（几百张票时每秒数万次 hash/装箱）
         var counts = ticketCounts;
         int total = ticketTotal, unique = ticketUnique;
-        g.drawString(font, L("sablefixcore.panel.ticket_uuids"), x + 12, ty + 8, withA(DIM, a), false);
+        g.drawString(font, L("SableFixCore.panel.ticket_uuids"), x + 12, ty + 8, withA(DIM, a), false);
         // 十轮审计#52：唯一数不完整时标明（下游下发的 uuid 列表被截断，或票据元素是 compound
         // 形态导致一条都收集不到）——否则「30000 条 / 0 个唯一」看起来像 bug 而不是「样本」。
         // 顺带把统计行文本算一次（原来每帧算两遍：L(...) + font.width(...)）。
         // ticketCount < 0 = 服务端读票据失败 → 与首页同样显示「读取失败」，不再显示 0 条。
-        String statsText = (data.ticketCount() < 0) ? L("sablefixcore.panel.ticket_fail")
+        String statsText = (data.ticketCount() < 0) ? L("SableFixCore.panel.ticket_fail")
                 : (ticketUniquePartial
-                        ? L("sablefixcore.panel.tickets_stats_partial", total, unique)
-                        : L("sablefixcore.panel.tickets_stats", total, unique));
+                        ? L("SableFixCore.panel.tickets_stats_partial", total, unique)
+                        : L("SableFixCore.panel.tickets_stats", total, unique));
         int statsW = font.width(statsText);
         g.drawString(font, statsText, x + w - 12 - statsW, ty + 8,
                 withA(data.ticketCount() < 0 ? BAD : ACC, a), false);
@@ -1230,7 +1230,7 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
             boolean hov = inBox(mx, my, bx, ty + 3, bw, 18);
             int bfill = confirm ? (hov ? 0x66E05D5D : 0x40E05D5D) : (hov ? 0x3F7DBAFF : 0x227DBAFF);
             roundRect(g, bx, ty + 3, bw, 18, 6, bfill, withA(confirm ? BAD : ACC, a));
-            String bl = L(confirm ? "sablefixcore.panel.purge_confirm" : "sablefixcore.panel.purge_btn");
+            String bl = L(confirm ? "SableFixCore.panel.purge_confirm" : "SableFixCore.panel.purge_btn");
             int tw2 = font.width(bl);
             if (tw2 <= bw - 8) g.drawString(font, bl, bx + (bw - tw2) / 2, ty + 8, withA(confirm ? BAD : TEXT, a), false);
             else dtr(g, bl, bx + 4, ty + 8, bw - 8, withA(confirm ? BAD : TEXT, a), false);
@@ -1254,7 +1254,7 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         int iy = rowsTop - ticketScroll;
         ticketContentBottom = rowsTop;
         if (unique == 0) {
-            g.drawString(font, L("sablefixcore.panel.tickets_empty"), x + 12, iy, withA(FAINT, a), false);
+            g.drawString(font, L("SableFixCore.panel.tickets_empty"), x + 12, iy, withA(FAINT, a), false);
             ticketContentBottom += 16;
         } else {
             for (var e : counts.entrySet()) {
@@ -1305,7 +1305,7 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
 
     private void loadingCard(GuiGraphics g, int x, int y, int a) {
         roundRect(g, x, y + 22, 240, 40, 10, CARD, BORDER | a);
-        g.drawString(font, L("sablefixcore.panel.loading"), x + 16, y + 36, withA(DIM, a), false);
+        g.drawString(font, L("SableFixCore.panel.loading"), x + 16, y + 36, withA(DIM, a), false);
     }
 
     /** 后台扫描未完成：脉冲圆点 + 自动重试提示 */
@@ -1315,8 +1315,8 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         float phase = (t % 1200) / 1200f;
         int alphaPulse = (int) (140 + 100 * Math.sin(phase * Math.PI));
         dot(g, x + 24, y + 44, 4, (alphaPulse << 24) | (WARN & 0x00FFFFFF));
-        g.drawString(font, L("sablefixcore.panel.scanning"), x + 36, y + 38, withA(DIM, a), false);
-        g.drawString(font, L("sablefixcore.panel.scanning_retry"), x + 16, y + 52, withA(FAINT, a), false);
+        g.drawString(font, L("SableFixCore.panel.scanning"), x + 36, y + 38, withA(DIM, a), false);
+        g.drawString(font, L("SableFixCore.panel.scanning_retry"), x + 16, y + 52, withA(FAINT, a), false);
     }
 
     private void statCard(GuiGraphics g, int x, int y, int w, int h, String label, String value,
@@ -1353,14 +1353,14 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         int cardH = h - 8;
         roundRect(g, x, ly, w, cardH, 10, CARD, BORDER | a);
         boolean scrolled = logScroll > 0;
-        g.drawString(font, L("sablefixcore.panel.log_title") + (scrolled ? L("sablefixcore.panel.log_scrolled", (int) logScroll) : ""),
+        g.drawString(font, L("SableFixCore.panel.log_title") + (scrolled ? L("SableFixCore.panel.log_scrolled", (int) logScroll) : ""),
                 x + 10, ly + 6, withA(FAINT, a), false);
         // 十轮审计#74：右侧显示日志**总数**（ModLog 环形 200 条；下发截到最新 150 条，
         // 被截掉的是**更早的**行——用户需要知道顶部之外还有多少没发来）。
         int logTotalReal = Math.max(data.logTotal(), data.logLines().size());
         String logCt = logTotalReal > data.logLines().size()
-                ? L("sablefixcore.panel.log_truncated", logTotalReal - data.logLines().size())
-                : L("sablefixcore.panel.log_count", logTotalReal);
+                ? L("SableFixCore.panel.log_truncated", logTotalReal - data.logLines().size())
+                : L("SableFixCore.panel.log_count", logTotalReal);
         g.drawString(font, logCt, x + w - 12 - font.width(logCt), ly + 6, withA(FAINT, a), false);
         int rowH = 12;
         // 给头部 16px、底部提示 14px 留位，防最后一行贴边/被压
@@ -1415,7 +1415,7 @@ if (logScroll > logMax) logScroll = logMax;
             logTrackX = 0; logTrackTop = 0; logTrackH = 0;
         }
         if (scrolled) {
-            g.drawString(font, L("sablefixcore.panel.log_hint"), x + 10, ly + cardH - 12, withA(FAINT, a), false);
+            g.drawString(font, L("SableFixCore.panel.log_hint"), x + 10, ly + cardH - 12, withA(FAINT, a), false);
         }
     }
 
@@ -1446,7 +1446,7 @@ if (logScroll > logMax) logScroll = logMax;
         int qy = ly + 8;
         int halfW = (w - 30) / 2;
         roundRect(g, x + 10, qy, halfW, 28, 8, 0x2258A6FF, ACC);
-        String qtext = L("sablefixcore.panel.about_qq");
+        String qtext = L("SableFixCore.panel.about_qq");
         int qavail = halfW - 16;
         // 五轮审计#4：0.75f 缩放地板下，en_us 长文本仍会溢出横幅（实测小窗溢出 ~88px 压到
         // TG 横幅）。先按"0.75 倍下宽度 ≤ 可用宽"预截断（省略号收尾），再走原缩放逻辑。
@@ -1464,7 +1464,7 @@ if (logScroll > logMax) logScroll = logMax;
         tgBtnX = x + 20 + halfW; tgBtnY = qy; tgBtnW = halfW; tgBtnH = 28;
         roundRect(g, tgBtnX, tgBtnY, tgBtnW, tgBtnH, 8, tgHov ? 0x3358A6FF : 0x2258A6FF, ACC);
         boolean copied = tgCopiedAt > 0 && Util.getMillis() - tgCopiedAt < 2000;
-        String ttext = copied ? L("sablefixcore.panel.about_tg_copied") : L("sablefixcore.panel.about_tg");
+        String ttext = copied ? L("SableFixCore.panel.about_tg_copied") : L("SableFixCore.panel.about_tg");
         // 字号自适应：1.1 倍放得下就放大，否则缩到正好（最低 0.75）
         int tavail = tgBtnW - 16;
         // 五轮审计#4：同 QQ 横幅——先截断到 0.75 倍下放得下，防止两横幅文字在中缝互压
@@ -1494,21 +1494,21 @@ if (logScroll > logMax) logScroll = logMax;
         g.enableScissor(x + 1, innerTop, x + w - 1, innerBottom);
 
         int ty = innerTop - (int) aboutScroll;
-        dtr(g, L("sablefixcore.panel.about_ver") + " — v" + SableFixMod.VERSION, x + 14, ty, w - 28, withA(TEXT, a), true);
+        dtr(g, L("SableFixCore.panel.about_ver") + " — v" + SableFixMod.VERSION, x + 14, ty, w - 28, withA(TEXT, a), true);
         ty += 13;
 
-        ty = aboutSection(g, x, w, ty, "sablefixcore.panel.about_what", a,
-                "sablefixcore.panel.about_what1", "sablefixcore.panel.about_what2",
-                "sablefixcore.panel.about_what3", "sablefixcore.panel.about_what4");
-        ty = aboutSection(g, x, w, ty, "sablefixcore.panel.about_passive", a,
-                "sablefixcore.panel.about_passive1", "sablefixcore.panel.about_passive2", "sablefixcore.panel.about_passive3");
-        ty = aboutSection(g, x, w, ty, "sablefixcore.panel.about_watch", a,
-                "sablefixcore.panel.about_watch1", "sablefixcore.panel.about_watch2",
-                "sablefixcore.panel.about_watch3", "sablefixcore.panel.about_watch4");
-        ty = aboutSection(g, x, w, ty, "sablefixcore.panel.about_readonly", a,
-                "sablefixcore.panel.about_readonly1", "sablefixcore.panel.about_readonly2");
-        ty = aboutSection(g, x, w, ty, "sablefixcore.panel.about_cmds", a,
-                "sablefixcore.panel.about_cmds1", "sablefixcore.panel.about_cmds2");
+        ty = aboutSection(g, x, w, ty, "SableFixCore.panel.about_what", a,
+                "SableFixCore.panel.about_what1", "SableFixCore.panel.about_what2",
+                "SableFixCore.panel.about_what3", "SableFixCore.panel.about_what4");
+        ty = aboutSection(g, x, w, ty, "SableFixCore.panel.about_passive", a,
+                "SableFixCore.panel.about_passive1", "SableFixCore.panel.about_passive2", "SableFixCore.panel.about_passive3");
+        ty = aboutSection(g, x, w, ty, "SableFixCore.panel.about_watch", a,
+                "SableFixCore.panel.about_watch1", "SableFixCore.panel.about_watch2",
+                "SableFixCore.panel.about_watch3", "SableFixCore.panel.about_watch4");
+        ty = aboutSection(g, x, w, ty, "SableFixCore.panel.about_readonly", a,
+                "SableFixCore.panel.about_readonly1", "SableFixCore.panel.about_readonly2");
+        ty = aboutSection(g, x, w, ty, "SableFixCore.panel.about_cmds", a,
+                "SableFixCore.panel.about_cmds1", "SableFixCore.panel.about_cmds2");
         aboutContentH = ty - (innerTop - (int) aboutScroll);   // 去掉滚动偏移 = 纯内容高度
         aboutContentHPrev = aboutContentH;                     // 十轮审计#51：供下一帧预 clamp
         // 六轮审计#1（修正）：窗口变矮时 availH 收窄，旧偏移会把内容整段滚出可视区成空白。
@@ -1545,8 +1545,8 @@ if (logScroll > logMax) logScroll = logMax;
         if (ms < 0) ms = 0;   // 时钟回拨防护（回归自审#10：负值会打出 "-3-05" 乱串）
         long s = ms / 1000;
         long h = s / 3600, m = (s % 3600) / 60, sec = s % 60;
-        return h > 0 ? L("sablefixcore.panel.dur_h", h, String.format("%02d", m))
-                     : L("sablefixcore.panel.dur_ms", m, String.format("%02d", sec));
+        return h > 0 ? L("SableFixCore.panel.dur_h", h, String.format("%02d", m))
+                     : L("SableFixCore.panel.dur_ms", m, String.format("%02d", sec));
     }
 }
 
