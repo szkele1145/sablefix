@@ -1272,11 +1272,8 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         g.disableScissor();
         ticketRowsBottom = rowsBottom;   // 滚动 clamp 用（GUI 审计#5：横幅出现时 render 侧才是真值）
         // 十轮审计#51：maxScroll 与 clamp 已提前到绘制之前（行高在绘制前已知）。
-        // 这里的 ticketContentBottom 是本帧累加出的真实内容高，与上方算出的 maxScroll 同值，
-        // 保留它作为**权威值**回填，避免两处算法漂移。
-        maxScroll = Math.max(0, ticketContentBottom - rowsBottom);
-        if (ticketScroll < 0) ticketScroll = 0;
-if (ticketScroll > maxScroll) ticketScroll = maxScroll;
+        // ticketContentBottom 仍在循环中累加（供 resetFrameHits 回收 extent 用），
+        // 与估算式 数学等价，不再重复 clamp，避免两处算法漂移。
         if (maxScroll > 0) {
             String hint = ticketScroll <= 0 ? "↓" : (ticketScroll >= maxScroll ? "↑" : "↑↓");
             g.drawString(font, hint, x + w - font.width(hint) - 10, ty + tickH - 13, withA(FAINT, a), false);
