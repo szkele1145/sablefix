@@ -1104,11 +1104,8 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         g.disableScissor();
         // 溢出提示
         // 十轮审计#51：maxScroll 与 clamp 已提前到绘制之前（行数在绘制前已知）。
-        // 这里的 browseContentBottom 是本帧累加出的真实内容高，与上方算出的 maxScroll 同值，
-        // 保留它作为**权威值**回填，避免两处算法漂移。
-        maxScroll = Math.max(0, browseContentBottom - rowsBottom);
-        if (browseScroll < 0) browseScroll = 0;
-if (browseScroll > maxScroll) browseScroll = maxScroll;
+        // browseContentBottom 仍在循环中累加（供 resetFrameHits 回收 extent 用），
+        // 与 list.size()*16 数学等价，不再重复 clamp，避免两处算法漂移。
         if (maxScroll > 0) {
             String hint = browseScroll <= 0 ? "↓" : (browseScroll >= maxScroll ? "↑" : "↑↓");
             g.drawString(font, hint, x + w - font.width(hint) - 10, ly + cardH - 13, withA(FAINT, a), false);
