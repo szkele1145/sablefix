@@ -1389,13 +1389,7 @@ if (logScroll > logMax) logScroll = logMax;
             iy += rowH;
         }
         // 日志滚动条：轨道 + 滑块（backlog：日志滚动夹取）。仅在有溢出时显示。
-        // 十轮审计#51：logMax 与 logScroll 的 clamp 已提前到**使用**偏移之前（见上方），
-        // 此处 logMax 已是本帧真值（内容总行数与可视行数都在绘制前已知），
-        // 但 maxRows 依赖 cardH、cardH 依赖 h——都在绘制前算好，故上方取值同样有效。
-        // 五轮审计#2（续）：日志被清空/缩短时 logMax 变小，残留的 logScroll 会让随后新增的日志
-        // 一出现就跳回最旧（start 被压到 0）；这里按当前上限回收一次。
-        if (logScroll < 0) logScroll = 0;
-if (logScroll > logMax) logScroll = logMax;
+        // logMax 与 logScroll 的 clamp 已在绘制前完成（见上方），logMax 为本帧真值。
         if (logMax > 0) {
             logTrackX = x + w - 14;
             logTrackTop = ly + 16;
