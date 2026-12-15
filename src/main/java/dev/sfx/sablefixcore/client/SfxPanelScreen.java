@@ -1434,13 +1434,10 @@ if (logScroll > logMax) logScroll = logMax;
         int qy = ly + 8;
         int halfW = (w - 30) / 2;
         roundRect(g, x + 10, qy, halfW, 28, 8, 0x2258A6FF, ACC);
-        String qtext = L("SableFixCore.panel.about_qq");
-        int qavail = halfW - 16;
-        // 五轮审计#4：0.75f 缩放地板下，en_us 长文本仍会溢出横幅（实测小窗溢出 ~88px 压到
-        // TG 横幅）。先按"0.75 倍下宽度 ≤ 可用宽"预截断（省略号收尾），再走原缩放逻辑。
-        if (font.width(qtext) * 0.75f > qavail)
-            qtext = font.plainSubstrByWidth(qtext, (int) (qavail / 0.75f) - font.width("…")) + "…";
-        float qScale = font.width(qtext) * 1.1f <= qavail ? 1.1f : Math.max(0.75f, qavail / (float) font.width(qtext));
+       String qtext = L("SableFixCore.panel.about_qq");
+       int qavail = halfW - 16;
+        qtext = fitBannerText(qtext, qavail);
+        float qScale = fitBannerScale(qtext, qavail);
         int qw = (int) (font.width(qtext) * qScale);
         g.pose().pushPose();
         g.pose().translate(x + 10 + halfW / 2f - qw / 2f, qy + 14 - 7 * qScale, 0);
@@ -1452,13 +1449,11 @@ if (logScroll > logMax) logScroll = logMax;
         tgBtnX = x + 20 + halfW; tgBtnY = qy; tgBtnW = halfW; tgBtnH = 28;
         roundRect(g, tgBtnX, tgBtnY, tgBtnW, tgBtnH, 8, tgHov ? 0x3358A6FF : 0x2258A6FF, ACC);
         boolean copied = tgCopiedAt > 0 && Util.getMillis() - tgCopiedAt < 2000;
-        String ttext = copied ? L("SableFixCore.panel.about_tg_copied") : L("SableFixCore.panel.about_tg");
-        // 字号自适应：1.1 倍放得下就放大，否则缩到正好（最低 0.75）
-        int tavail = tgBtnW - 16;
-        // 五轮审计#4：同 QQ 横幅——先截断到 0.75 倍下放得下，防止两横幅文字在中缝互压
-        if (font.width(ttext) * 0.75f > tavail)
-            ttext = font.plainSubstrByWidth(ttext, (int) (tavail / 0.75f) - font.width("…")) + "…";
-        float tScale = font.width(ttext) * 1.1f <= tavail ? 1.1f : Math.max(0.75f, tavail / (float) font.width(ttext));
+       String ttext = copied ? L("SableFixCore.panel.about_tg_copied") : L("SableFixCore.panel.about_tg");
+       // 字号自适应：1.1 倍放得下就放大，否则缩到正好（最低 0.75）
+       int tavail = tgBtnW - 16;
+        ttext = fitBannerText(ttext, tavail);
+        float tScale = fitBannerScale(ttext, tavail);
         int tw = (int) (font.width(ttext) * tScale);
         g.pose().pushPose();
         g.pose().translate(tgBtnX + tgBtnW / 2f - tw / 2f, tgBtnY + 14 - 7 * tScale, 0);
@@ -1529,12 +1524,22 @@ if (logScroll > logMax) logScroll = logMax;
         return Format.fmtSize(bytes);
     }
 
-    private static String fmtDur(long ms) {
-        if (ms < 0) ms = 0;   // 时钟回拨防护（回归自审#10：负值会打出 "-3-05" 乱串）
-        long s = ms / 1000;
-        long h = s / 3600, m = (s % 3600) / 60, sec = s % 60;
-        return h > 0 ? L("SableFixCore.panel.dur_h", h, String.format("%02d", m))
-                     : L("SableFixCore.panel.dur_ms", m, String.format("%02d", sec));
+   private static String fmtDur(long ms) {
+       if (ms < 0) ms = 0;   // 时钟回拨防护（回归自审#10：负值会打出 "-3-05" 乱串）
+       long s = ms / 1000;
+       long h = s / 3600, m = (s % 3600) / 60, sec = s % 60;
+       return h > 0 ? L("SableFixCore.panel.dur_h", h, String.format("%02d", m))
+                    : L("SableFixCore.panel.dur_ms", m, String.format("%02d", sec));
+   }
+    /** 五轮审计#4：横幅文字先按 0.75 倍下放得下预截断（省略号收尾）。 */
+    private String fitBannerText(String text, int availW) {
+        if (font.width(text) * 0.75f > availW)
+            text = font.plainSubstrByWidth(text, (int) (availW / 0.75f) - font.width("…")) + "…";
+        return text;
+    }
+
+    /** 五轮审计#4：横幅缩放比例（1.1 放得下则放大，否则缩到正好，最低 0.75）。 */
+    private float fitBannerScale(String text, int availW) {
+        return font.width(text) * 1.1f <= availW ? 1.1f : Math.max(0.75f, availW / (float) font.width(text));
     }
 }
-
