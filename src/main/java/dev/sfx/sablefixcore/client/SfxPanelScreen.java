@@ -233,7 +233,7 @@ public class SfxPanelScreen extends Screen {
     }
 
     static NetHandler.DiagRes demoDiag() {
-        return new NetHandler.DiagRes(584, 12, true, L("sablefixcore.diag.loaded"), 12, 27, "minecraft:overworld");
+        return new NetHandler.DiagRes(584, 12, true, L("SableFixCore.diag.loaded"), 12, 27, "minecraft:overworld");
     }
 
     // ================= 初始化 =================
@@ -413,7 +413,7 @@ public class SfxPanelScreen extends Screen {
         this.diagRes = r;
         boolean errored = !r.errorKey().isEmpty();
         String statusText = errored ? L(r.errorKey())
-                : L(r.loaded() ? "sablefixcore.diag.loaded" : "sablefixcore.diag.not_loaded");
+                : L(r.loaded() ? "SableFixCore.diag.loaded" : "SableFixCore.diag.not_loaded");
         diagStatusLine = "(" + r.x() + ", " + r.z() + ")  " + statusText;
     }
 
