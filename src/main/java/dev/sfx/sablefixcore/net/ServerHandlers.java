@@ -516,7 +516,7 @@ public final class ServerHandlers {
                 return;
             }
             SubLevelRepair.RepairResult res = SubLevelRepair.apply(plan);
-            SCAN_CACHE.set(null);   // 修复后缓存作废，下次面板请求重扫
+            resetScanCache();   // 修复后缓存作废，下次面板请求重扫（与命令侧同构：清冷却+推进会话代号，防旧扫描回写污染）
             // DamageRegistry 闭环：GUI 修复成功同步清登记（否则 5min WARN 继续报已修复项）
             String rf = target.getFileName().toString();
             if (res.cleared() > 0) dev.sfx.sablefixcore.scan.DamageRegistry.clear(
@@ -564,7 +564,7 @@ public final class ServerHandlers {
                 return;
             }
             Path backup = TicketPurge.purge(tf);
-            SCAN_CACHE.set(null);   // 票据数据已变，作废面板缓存
+            resetScanCache();   // 票据数据已变，作废面板缓存（与命令侧同构：清冷却+推进会话代号）
             // DamageRegistry 闭环：GUI 清理成功同步清登记
             dev.sfx.sablefixcore.scan.DamageRegistry.clear(
                     dev.sfx.sablefixcore.scan.DamageRegistry.Kind.TICKETS_STUCK,
@@ -624,4 +624,3 @@ public final class ServerHandlers {
         return server.getWorldPath(LevelResource.ROOT);
     }
 }
-
