@@ -931,7 +931,6 @@ public class SfxPanelScreen extends Screen {
     private int browseScroll;
     private int browseContentBottom;   // 渲染时记录，滚动上限
     private int browseRowsBottom;      // 渲染时记录的行区可视底端（滚动 clamp 用）
-    private final java.util.List<int[]> browseHitRows = new java.util.ArrayList<>(); // [y, h] 每行（表头点击用不到，预留）
 
     private java.util.stream.Stream<NetHandler.PanelData.FileRow> browseStream() {
         java.util.stream.Stream<NetHandler.PanelData.FileRow> s = data.files().stream();
@@ -1071,7 +1070,7 @@ public class SfxPanelScreen extends Screen {
         var list = browseCache;
         int maxScroll = Math.max(0, list.size() * 16 - (rowsBottom - rowsTop));
         if (browseScroll < 0) browseScroll = 0;
-if (browseScroll > maxScroll) browseScroll = maxScroll;
+        if (browseScroll > maxScroll) browseScroll = maxScroll;
         g.enableScissor(x + 1, rowsTop, x + w - 1, rowsBottom);
         int iy = rowsTop - browseScroll;
         int row = 0;
@@ -1246,7 +1245,7 @@ if (browseScroll > maxScroll) browseScroll = maxScroll;
         int maxScroll = Math.max(0,
                 (unique == 0 ? 16 : counts.size() * 22) - (rowsBottom - rowsTop));
         if (ticketScroll < 0) ticketScroll = 0;
-if (ticketScroll > maxScroll) ticketScroll = maxScroll;
+        if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         g.enableScissor(x + 1, rowsTop, x + w - 1, rowsBottom);
         int iy = rowsTop - ticketScroll;
         ticketContentBottom = rowsTop;
@@ -1367,7 +1366,7 @@ if (ticketScroll > maxScroll) ticketScroll = maxScroll;
         // total 与 maxRows 都在绘制前已知 → 上限可**精确**算出，无需近似。
         logMax = Math.max(0, total - maxRows);
         if (logScroll < 0) logScroll = 0;
-if (logScroll > logMax) logScroll = logMax;
+        if (logScroll > logMax) logScroll = logMax;
         int start = Math.max(0, total - maxRows - (int) logScroll);
         int iy = ly + 18;
         int shown = 0;
